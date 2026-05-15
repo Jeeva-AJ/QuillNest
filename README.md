@@ -1,91 +1,115 @@
-# QuillNest 📖 — Collaborative Anthology Platform
+# <p align="center">🪶 QuillNest</p>
 
-A full-stack MERN application for collaborative anthology management with real-time features, AI assistance, and automated publishing.
+<p align="center">
+  <strong>The Ultimate Collaborative Anthology Platform</strong>
+</p>
 
-## 🚀 Quick Start
-
-### Prerequisites
-- Node.js 18+
-- MongoDB (local or Atlas)
-- Gmail account (for email notifications)
-- Groq Cloud API key (free at https://console.groq.com)
-
-### Backend Setup
-
-```bash
-cd backend
-npm install
-```
-
-Edit `backend/.env`:
-```
-MONGO_URI=mongodb://localhost:27017/quillnest
-JWT_SECRET=your_secret_key_here
-EMAIL_USER=your_gmail@gmail.com
-EMAIL_PASS=your_gmail_app_password
-GROQ_API_KEY=your_groq_api_key
-CLIENT_URL=http://localhost:5173
-PORT=5000
-```
-
-Start backend:
-```bash
-npm run dev
-```
-
-### Frontend Setup
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Visit: **http://localhost:5173**
+<p align="center">
+  <img src="https://img.shields.io/badge/MERN-Stack-blue.svg" alt="MERN Stack">
+  <img src="https://img.shields.io/badge/Real--time-Socket.io-orange.svg" alt="Socket.io">
+  <img src="https://img.shields.io/badge/AI-Assisted-green.svg" alt="AI Assisted">
+  <img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License MIT">
+</p>
 
 ---
 
-## 🎭 User Roles
+## 🌟 Overview
 
-| Role | Capabilities |
-|------|-------------|
-| **Admin** | Create anthologies, invite members, set deadlines, export PDF |
-| **Author** | Accept invitations, write chapters, submit for review |
-| **Editor** | Review manuscripts, comment, approve/request changes |
+QuillNest is a sophisticated full-stack MERN application designed for authors, editors, and project managers to collaborate on book anthologies in real-time. It bridges the gap between creative writing and professional publishing by integrating AI assistance, automated document workflows, and high-fidelity PDF exporting.
 
-## 📋 Document Workflow
+---
 
-```
-Draft → Pending Review → [Changes Requested ↺] → Approved
-                      → Editor Revision (collaborative edit)
-```
+## 🎨 Visual Showcase
 
-## ✨ Features
+### 🖥️ Modern Dashboard
+> **Visual Description:** *A clean, minimalist dashboard featuring card-based project views. Each card displays real-time "Presence Indicators" (glowing green pips) showing which collaborators are currently active. A progress bar at the bottom of each card indicates the anthology's completion percentage.*
 
-- **Real-Time Presence** — See who's online on project cards
-- **Live Typing Indicators** — In the discussion room and workspace  
-- **Version Control** — Automatic snapshots on ≥5% content change, with restore
-- **Anchored Comments** — Color-coded editor feedback tied to text excerpts
-- **Word Count Analytics** — 300 words = 1 page estimation
-- **PDF Export** — Professional anthology PDF with cover, TOC, chapters, colophon
-- **Deadline Cron** — Automated 48h/24h/1h pressure notifications
-- **AI Sidebars** — Role-specific Groq AI assistant
-- **Group Chat** — Socket.io powered discussion room
+### ✍️ Writing Workspace
+> **Visual Description:** *A distraction-free writing environment with a rich-text editor (TipTap). On the right, an **AI Sidebar** provides context-aware suggestions. In the margin, **Anchored Comments** appear as floating bubbles, color-coded by the editor who left them.*
 
-## 🏗 Architecture
+### 💬 Discussion Room
+> **Visual Description:** *A vibrant, Slack-like chat interface with **Live Typing Indicators**. Team members can discuss plot points and deadlines, with messages updating instantly across all clients.*
 
-```
-backend/
-├── models/          # Mongoose schemas
-├── routes/          # Express API routes
-├── services/        # PDF, Email, Cron, Notifications
-├── middleware/       # JWT auth + RBAC
-└── server.js        # Express + Socket.io server
+---
 
-frontend/src/
-├── pages/           # Role-specific pages
-├── components/      # Shared UI components
-├── store/           # Zustand state management
-├── lib/             # Axios + Socket.io clients
-└── hooks/           # usePresence hook
-```
+## ✨ Key Features
+
+- **🌐 Real-Time Collaboration:** Powered by Socket.io for presence tracking and live updates.
+- **🤖 AI-Powered Assistant:** Role-specific Groq AI help for authors (brainstorming) and editors (refining).
+- **📄 Professional PDF Export:** Automatically generates complete anthologies with a Cover Page, Table of Contents, and Colophon.
+- **🕒 Deadline Management:** Automated cron-based notifications at 48h, 24h, and 1h before deadlines.
+- **📂 Version Control:** Smart snapshots that save your progress every time you change more than 5% of the content.
+- **📊 Word Count Analytics:** Live tracking that estimates page counts based on professional publishing standards.
+
+---
+
+## 🛠️ Tech Stack
+
+| Frontend | Backend | DevOps & Services |
+| :--- | :--- | :--- |
+| **React** (Vite) | **Node.js** | **MongoDB** (Atlas) |
+| **Zustand** (State) | **Express** | **Puppeteer** (PDF Gen) |
+| **Socket.io-client** | **Socket.io** | **Groq Cloud** (AI) |
+| **Tailwind CSS** | **Mongoose** | **Nodemailer** (Email) |
+
+---
+
+## 🚀 Getting Started
+
+### 📋 Prerequisites
+- **Node.js** (v18+)
+- **MongoDB** (Local or Atlas)
+- **Groq API Key** (Get it [here](https://console.groq.com))
+- **Gmail App Password** (For notifications)
+
+### 🔧 Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/Jeeva-AJ/QuillNest.git
+   cd QuillNest
+   ```
+
+2. **Backend Setup:**
+   ```bash
+   cd backend
+   npm install
+   ```
+   Create a `.env` file in the `backend` folder:
+   ```env
+   MONGO_URI=your_mongodb_uri
+   JWT_SECRET=your_jwt_secret
+   EMAIL_USER=your_email@gmail.com
+   EMAIL_PASS=your_app_password
+   GROQ_API_KEY=your_groq_key
+   CLIENT_URL=http://localhost:5173
+   PORT=5000
+   ```
+
+3. **Frontend Setup:**
+   ```bash
+   cd ../frontend
+   npm install
+   npm run dev
+   ```
+
+4. **Launch:**
+   Open [http://localhost:5173](http://localhost:5173) to see QuillNest in action!
+
+---
+
+## 👥 Meet the Roles
+
+- **👑 Admin:** The architect. Creates projects, invites the team, and pushes the final "Publish" button.
+- **✍️ Author:** The creator. Drafts chapters and iterates based on feedback.
+- **🧐 Editor:** The polisher. Reviews work, leaves anchored comments, and approves final versions.
+
+---
+
+## 📜 License
+
+Distributed under the MIT License. See `LICENSE` for more information.
+
+---
+
+<p align="center">Made with ❤️ for the Writing Community</p>
